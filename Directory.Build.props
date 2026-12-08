@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    Keep build intermediates (obj) and dotnet's own output (bin\Debug, bin\Release) out of the project folder:
+    they go to <temp>\VanillaCompatible-build\<project>\ (%TEMP%).
+  -->
+  <PropertyGroup>
+    <ModBuildDir>$([System.IO.Path]::Combine($([System.IO.Path]::GetTempPath()), 'VanillaCompatible-build', $(MSBuildProjectName)))</ModBuildDir>
+    <BaseIntermediateOutputPath>$(ModBuildDir)\obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(ModBuildDir)\bin\</BaseOutputPath>
+  </PropertyGroup>
+
+  <!-- The mod version comes from git tags (see Directory.Build.targets), unless given with -p:Version=... -->
+  <PropertyGroup>
+    <VersionFromCommandLine Condition="'$(Version)' != ''">true</VersionFromCommandLine>
+  </PropertyGroup>
+</Project>

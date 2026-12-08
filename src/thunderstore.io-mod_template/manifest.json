@@ -1,0 +1,9 @@
+{
+  "name": "VanillaCompatible",
+  "version_number": "0.0.0",
+  "website_url": "https://github.com/ZacharyACoon/LethalCompany-Mod-VanillaCompatible",
+  "description": "Keeps lobbies labeled as unmodded as long as mods are marked as vanilla compatible.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2305"
+  ]
+}
